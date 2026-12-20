@@ -6,7 +6,7 @@
 
 Giải nén ZIP. Hai ứng dụng đều có bộ chọn English, Tiếng Việt và 简体中文 ở góc trên phải. V1 là phiên bản công cụ. Bản dịch game vẫn là V3.
 
-**RE2-VietHoa.exe** chỉ cài và gỡ Việt hóa. **RE2-Trainer.exe** chỉnh chỉ số, xuất .CT và quản lý mod tiền.
+**RE2-VietHoa.exe** chỉ cài và gỡ Việt hóa. **RE2-Trainer.exe** chỉnh chỉ số, xuất .CT và quản lý mod vật phẩm, mod tiền.
 
 ZIP mã nguồn trên GitHub không kèm game, bản lưu hay EXE. Cần dùng đúng phiên bản game. [versions.json](versions.json) lưu mã SHA-256 của 7 tệp theo thứ tự bản gốc, V2 và V2 bật mod tiền. Trainer cũng phụ thuộc phiên bản game. Nên chơi ngoại tuyến và tạo một ô lưu riêng trước khi chỉnh.
 
@@ -15,6 +15,10 @@ ZIP mã nguồn trên GitHub không kèm game, bản lưu hay EXE. Cần dùng �
 1. Lưu và thoát game. Nếu dùng mod tiền của bản cũ, tắt bằng bộ cài cũ trước. Để cài tiếng Việt, chạy **RE2-VietHoa.exe**, chọn 重生2我独自逆袭.exe rồi bấm Cài Việt hóa V3. Bản vá cũng thay cột tiếng Anh. Một số ảnh và video vẫn còn tiếng Trung. Giữ RE2-Backup-VietHoa để khôi phục.
 2. Khi game đã tắt, mở **RE2-Trainer.exe → Que cay**. Nhập số từ 1 đến 50.000.000, không gõ dấu phân cách (mặc định 5 triệu). Bấm Bật mod và chọn EXE của game. Mở game, tắt khóa tiền, mua Que cay (辣条) giá 2 ở cửa hàng tiện lợi rồi dùng trong túi đồ. Mỗi lần dùng cộng số tiền đã chọn và giảm 2 áp lực.
 3. **50 triệu mới được thử trên tệp.** Dùng ô lưu riêng, kiểm tra số dư và giữ tổng dưới 100 triệu vì trainer đọc tối đa 8 chữ số. Mod vẫn bật khi đóng trainer. Thoát game trước khi đổi số và tắt mod trước khi đổi bản dịch. Giữ RE2-ItemBackup. Khôi phục không trừ tiền đã lưu.
+
+### Giữ vật phẩm
+
+Thoát game, chọn **RE2-Trainer.exe → Giữ vật phẩm → Bật mod** rồi chọn EXE của game. Trainer bật chế độ dùng vô hạn cho 58 vật phẩm tiêu hao, thêm vào 1 món vốn đã dùng được vô hạn. Đóng trainer vẫn giữ hiệu lực. Chọn **Tắt mod** để hoàn tác. Mod Que cay hoạt động độc lập. Tắt cả hai trước khi đổi bản dịch. Nên dùng ô lưu riêng vì vài món khi dùng sẽ sinh thêm vật phẩm. Tùy chọn này không hỗ trợ bán đồ, giao nhiệm vụ hay vật phẩm QTE. Đã kiểm tra tệp và khôi phục trên bản sao, chưa thử trực tiếp trong game.
 
 ## Trainer
 

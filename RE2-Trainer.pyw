@@ -42,6 +42,32 @@ LABEL = {
 
 
 TEXT = {
+    "Giữ vật phẩm": ("Keep items", "Giữ vật phẩm", "消耗品不减"),
+    "Dùng vật phẩm tiêu hao mà không mất số lượng.": (
+        "Keep consumables when used.",
+        "Dùng vật phẩm tiêu hao mà không mất số lượng.",
+        "使用消耗品时不减少数量。",
+    ),
+    "Không áp dụng cho bán đồ, giao nhiệm vụ hoặc QTE.": (
+        "Does not cover sales, quest hand-ins or QTE items.",
+        "Không áp dụng cho bán đồ, giao nhiệm vụ hoặc QTE.",
+        "不适用于出售、任务上交或 QTE 道具。",
+    ),
+    "Mod vẫn bật khi đóng trainer. Nên dùng ô lưu riêng.": (
+        "Stays active after closing the trainer. Use a separate save.",
+        "Mod vẫn bật khi đóng trainer. Nên dùng ô lưu riêng.",
+        "关闭修改器后仍生效。建议另存存档。",
+    ),
+    "Đã bật giữ vật phẩm.": (
+        "Keep items enabled.",
+        "Đã bật giữ vật phẩm.",
+        "已开启消耗品不减。",
+    ),
+    "Đã tắt giữ vật phẩm.": (
+        "Keep items disabled.",
+        "Đã tắt giữ vật phẩm.",
+        "已关闭消耗品不减。",
+    ),
     "Action": ("Action", "Action", "行动力"),
     "Tiền": ("Money", "Tiền", "金钱"),
     "Thể lực": ("Stamina", "Thể lực", "体能"),
@@ -460,8 +486,8 @@ class Panel:
     def __init__(self, w):
         self.w = w
         w.title("RE2   •   I Rise Alone   v1.0.0")
-        w.geometry("850x650")
-        w.minsize(820, 510)
+        w.geometry("940x650")
+        w.minsize(900, 510)
         w.configure(bg="#101d30")
         w.option_add("*Font", "{Segoe UI} 10")
         self.g = None
@@ -519,6 +545,7 @@ class Panel:
             (tr("Bỏ mọi khóa"), self.clear),
             (tr("Xuất .CT"), self.save),
             (tr("Que cay"), self.reward),
+            (tr("Giữ vật phẩm"), lambda: self.reward(True)),
         ]:
             ttk.Button(bar, text=title, command=fn, padding=(5, 5)).pack(
                 side="left", padx=(0, 7)
@@ -622,28 +649,38 @@ class Panel:
         self.render(self.w)
         self.build()
 
-    def reward(self):
+    def reward(self, items=False):
         from tkinter import filedialog, messagebox
         import money
 
         win = tk.Toplevel(self.w)
-        win.title(tr("Que cay"))
+        win.title(tr("Giữ vật phẩm" if items else "Que cay"))
         win.transient(self.w)
         win.grab_set()
         box = ttk.Frame(win, padding=18)
         box.pack()
-        for s in [
-            "Thoát game trước khi đổi mod.",
-            "Tắt khóa tiền trước khi dùng. Mod vẫn bật khi đóng trainer.",
-            "Dùng ô lưu riêng. Mức 50 triệu chưa được thử trong game.",
-            "Tiền mỗi lần dùng Que cay (1 – 50.000.000)",
-        ]:
+        for s in (
+            [
+                "Thoát game trước khi đổi mod.",
+                "Dùng vật phẩm tiêu hao mà không mất số lượng.",
+                "Không áp dụng cho bán đồ, giao nhiệm vụ hoặc QTE.",
+                "Mod vẫn bật khi đóng trainer. Nên dùng ô lưu riêng.",
+            ]
+            if items
+            else [
+                "Thoát game trước khi đổi mod.",
+                "Tắt khóa tiền trước khi dùng. Mod vẫn bật khi đóng trainer.",
+                "Dùng ô lưu riêng. Mức 50 triệu chưa được thử trong game.",
+                "Tiền mỗi lần dùng Que cay (1 – 50.000.000)",
+            ]
+        ):
             ttk.Label(box, text=tr(s)).pack(anchor="w", pady=4)
         field = ttk.Combobox(
             box, values=["5000000", "10000000", "25000000", "50000000"]
         )
         field.set("5000000")
-        field.pack(fill="x", pady=8)
+        if not items:
+            field.pack(fill="x", pady=8)
 
         def check():
             procs = snapshot()
@@ -654,8 +691,12 @@ class Panel:
             try:
                 check()
                 v = field.get().strip()
-                if on and (
-                    not re.fullmatch("[0-9]{1,8}", v) or not 1 <= int(v) <= 50000000
+                if (
+                    on
+                    and not items
+                    and (
+                        not re.fullmatch("[0-9]{1,8}", v) or not 1 <= int(v) <= 50000000
+                    )
                 ):
                     raise ValueError("number")
                 path = filedialog.askopenfilename(
@@ -669,12 +710,18 @@ class Panel:
                     raise ValueError("unsupported")
                 win.config(cursor="watch")
                 win.update_idletasks()
-                money.update(Path(path).parent, int(v) if on else 0, check)
-                msg = (
-                    tr("Đã đặt tiền mỗi lần dùng Que cay") + "  " + format(int(v), ",")
-                    if on
-                    else tr("Đã tắt mod Que cay.")
-                )
+                if items:
+                    money.update(Path(path).parent, None, check, keep=on)
+                    msg = tr("Đã bật giữ vật phẩm." if on else "Đã tắt giữ vật phẩm.")
+                else:
+                    money.update(Path(path).parent, int(v) if on else 0, check)
+                    msg = (
+                        tr("Đã đặt tiền mỗi lần dùng Que cay")
+                        + "  "
+                        + format(int(v), ",")
+                        if on
+                        else tr("Đã tắt mod Que cay.")
+                    )
                 self.notice.set(msg)
                 messagebox.showinfo("RE2", msg, parent=win)
                 win.destroy()

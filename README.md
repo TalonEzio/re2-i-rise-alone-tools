@@ -6,7 +6,7 @@
 
 Extract the ZIP. Each app has an English, Vietnamese and Simplified Chinese selector. V1 is the tools version. The game translation remains Vietnamese V3. The table below uses Vietnamese button labels.
 
-**RE2-VietHoa.exe** · Vietnamese patch and restore only. **RE2-Trainer.exe** · Live stats, .CT export and optional money mod.
+**RE2-VietHoa.exe** · Vietnamese patch and restore only. **RE2-Trainer.exe** · Live stats, .CT export and independent item and money mods.
 
 This is a source repository. GitHub's source ZIP contains no game, saves or compiled installers. Use your own matching Windows build. [versions.json](versions.json) lists SHA-256 values for seven files in original, V2 and V2 with money mod order. The trainer uses version-specific offsets. Keep a separate save slot and use it offline.
 
@@ -15,6 +15,10 @@ This is a source repository. GitHub's source ZIP contains no game, saves or comp
 1. Save and exit the game. Disable the old money mod with the previous installer if applicable. For Vietnamese V3 only, open **RE2-VietHoa.exe**, click Browse, select 重生2我独自逆袭.exe and install. The patch replaces the English UI column too. Some images and videos remain Chinese. Keep RE2-Backup-VietHoa to restore the initial files.
 2. For money, open **RE2-Trainer.exe → Spicy strip** with the game closed. Enter 1 to 50,000,000 without separators (default 5,000,000), enable and select the game EXE. Launch the game, turn off money locks and use a spicy strip (辣条, Que cay) from the convenience store, price 2. Each use adds the chosen amount and reduces pressure by 2.
 3. **50 million is file-tested only.** Use a separate save, check the balance and keep it under 100 million. The trainer reads eight digits. This mod persists after closing. Exit the game to change or disable it before changing language files. Keep RE2-ItemBackup. Restoring files does not revert saved money.
+
+### Keep items
+
+Close the game, open **RE2-Trainer.exe → Keep items → Enable** and select the game executable. This switches on the game's reusable flag for 58 more consumables. One is already reusable. The setting persists after the trainer closes. Use **Disable** to undo it. The Spicy strip reward is independent. Disable both mods before changing the translation. Includes consumables that grant other items, so use a separate save. Sales, quest hand-ins and QTE items are outside this option. File changes and restoration were tested on copies, not in live gameplay.
 
 ## Trainer
 

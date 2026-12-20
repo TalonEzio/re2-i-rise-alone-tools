@@ -5,8 +5,8 @@ import zlib
 from pathlib import Path as P
 
 
-def build(src, out, amount=5000000, vanilla=False):
-    if not 1 <= amount <= 50000000:
+def build(src, out, amount=5000000, vanilla=False, keep=False, legacy=0):
+    if not 0 <= amount <= 50000000:
         raise ValueError(amount)
     bundle = next(src.glob("qnc*.bundle"))
     b = bundle.read_bytes()
@@ -43,22 +43,43 @@ def build(src, out, amount=5000000, vanilla=False):
         )
 
     prev = bytes(raw)
-    for p in [2708] if vanilla else [2828, 2708]:
+    edit_reward = amount != (5000000 if legacy else 0)
+    edit_description = edit_reward and not vanilla
+    changed = {}
+    for p in [2828, 2708] if edit_description else [2708]:
         a, k, s = read(raw, p)
         size = struct.unpack_from("<I", raw, p + 8)[0]
         lines = s.splitlines(keepends=True)
-        prefix = "LaTiao|" if p == 2708 else "A1414|"
-        (j,) = [j for j, l in enumerate(lines) if l.startswith(prefix)]
-        v = lines[j].split("|")
-        if p == 2708:
-            assert v[16:18] == ["Pressure", "-2"] and v[7] == "2"
-            v[16:18] = ["Pressure,Money", f"-2,{amount}"]
-        else:
-            assert v[2] == v[13]
-            v[2] = v[13] = r"Khi dùng:\nÁp lực -2, tiền +" + f"{amount:,}".replace(
-                ",", "."
-            )
-        lines[j] = "|".join(v)
+        changed[p] = 0
+        for j, line in enumerate(lines):
+            fields = line.split("|")
+            if p == 2708 and j >= 3:
+                assert len(fields) == 26
+                if keep and fields[8] == "6" and fields[18] != "1":
+                    assert fields[18] in ("", "0")
+                    fields[18] = "1"
+                if edit_reward and fields[0] == "LaTiao":
+                    assert fields[7] == "2" and fields[16:18] == (
+                        ["Pressure,Money", "-2,5000000"]
+                        if legacy
+                        else ["Pressure", "-2"]
+                    )
+                    fields[16:18] = (
+                        ["Pressure,Money", f"-2,{amount}"]
+                        if amount
+                        else ["Pressure", "-2"]
+                    )
+            elif p == 2828 and fields[0] == "A1414":
+                assert fields[2] == fields[13]
+                desc = r"Khi dùng:\nÁp lực -2"
+                if amount:
+                    desc += ", tiền +" + f"{amount:,}".replace(",", ".")
+                elif legacy == 2:
+                    desc = r"Hiệu ứng sử dụng:\nCăng thẳng -2"
+                fields[2] = fields[13] = desc
+            lines[j] = "|".join(fields)
+            changed[p] += int(lines[j] != line)
+        assert changed[p] == (1 if p == 2828 else 58 if keep else 1)
         new = "".join(lines).encode()
         obj = raw[a:k] + struct.pack("<I", len(new)) + new
         obj += bytes(-len(obj) % 4)
@@ -74,8 +95,8 @@ def build(src, out, amount=5000000, vanilla=False):
     for p in range(2708, 2901, 24):
         x = read(prev, p)[2].splitlines()
         y = read(raw, p)[2].splitlines()
-        assert len(x) == len(y) and sum(i != j for i, j in zip(x, y)) == int(
-            p == 2708 or (not vanilla and p == 2828)
+        assert len(x) == len(y) and sum(i != j for i, j in zip(x, y)) == changed.get(
+            p, 0
         )
     crc = zlib.crc32(raw)
     directory = bytearray(info[430 if vanilla else 30 :])
@@ -148,13 +169,25 @@ BASES = [
 ]
 import hashlib, os, tempfile, shutil
 
+# Original combined installers with the fixed 5M reward.
+LEGACY = {
+    (
+        "fbac9808ae73b194255ed81318b0a82d7951959e0f70315fda6fc0addcc24d9c",
+        "4986a70abdfe52512b2a769e6cc7783c2d2594c6cfb5c7a65bd757db86700ca7",
+    ): 2,
+    (
+        "437f69644fbefb42dd533fc6f3159691e44c3d389fbf99aaf0a7dab82460c686",
+        "4b29286ecf63e5bc09205242c16e7f9b3d111cb806338abfe5e0ada2c8718b8a",
+    ): 3,
+}
+
 
 def hashes(paths):
     return tuple(hashlib.sha256(p.read_bytes()).hexdigest() for p in paths)
 
 
-def update(game, amount, check):
-    """Set the consumable reward with the game closed. Zero restores both files."""
+def update(game, amount, check, *, keep=None):
+    """Rebuild both mods together. None preserves the other setting."""
     check()
     aa = game / "重生2我独自逆袭_Data/StreamingAssets/aa"
     files = [aa / "StandaloneWindows64" / FILES[0], aa / FILES[1]]
@@ -165,17 +198,31 @@ def update(game, amount, check):
     if previous:
         meta = json.loads(previous)
         base = tuple(meta["base"])
-        if base not in BASES or any(
+        if (base not in BASES and base not in LEGACY) or any(
             h not in (base[i], meta["patch"][i], meta["prior"][i])
             for i, h in enumerate(now)
         ):
             raise ValueError("unsupported")
     else:
-        if now not in BASES:
+        if now not in BASES and now not in LEGACY:
             raise ValueError("unsupported")
-        if not amount:
-            return
         base = now
+        meta = {}
+    legacy = LEGACY.get(base, 0)
+    default = 5000000 if legacy else 0
+    if amount is None:
+        amount = meta.get("amount", default)
+    if keep is None:
+        keep = meta.get("keep", False)
+    if (
+        not isinstance(amount, int)
+        or not 0 <= amount <= 50000000
+        or type(keep) is not bool
+    ):
+        raise ValueError("number")
+    changed = keep or amount != default
+    if not changed and not previous:
+        return
     folder.mkdir(exist_ok=True)
     backup = folder / base[0]
     backup.mkdir(exist_ok=True)
@@ -187,8 +234,8 @@ def update(game, amount, check):
         raise ValueError("backup")
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         root = P(tmp)
-        if amount:
-            build(backup, root, amount, base == BASES[0])
+        if changed:
+            build(backup, root, amount, base == BASES[0], keep, legacy)
         else:
             for p in originals:
                 shutil.copyfile(p, root / p.name)
@@ -201,7 +248,9 @@ def update(game, amount, check):
             raise ValueError("unsupported")
         staged = root / "active.json"
         staged.write_text(
-            json.dumps(dict(base=base, prior=now, patch=expected, amount=amount))
+            json.dumps(
+                dict(base=base, prior=now, patch=expected, amount=amount, keep=keep)
+            )
         )
         os.replace(staged, state)
         done = []
@@ -211,7 +260,7 @@ def update(game, amount, check):
                 done.append(i)
             if hashes(files) != expected:
                 raise ValueError("backup")
-            if not amount:
+            if not changed or expected in BASES:
                 state.unlink()
         except Exception:
             for i in reversed(done):

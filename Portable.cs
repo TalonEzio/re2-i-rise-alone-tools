@@ -72,7 +72,7 @@ class Installer {
  }
  public static string Run(string dir,int mode){
   Check();
-  if(File.Exists(Path.Combine(dir,"RE2-ItemBackup","active.json")))throw new Exception(T("Disable the money mod first.","Tắt mod tiền trước.","请先关闭金钱模组。"));
+  if(File.Exists(Path.Combine(dir,"RE2-ItemBackup","active.json")))throw new Exception(T("Disable both item mods first.","Tắt cả hai mod vật phẩm trước.","请先关闭两个道具模组。"));
   if(!File.Exists(Path.Combine(dir,game+".exe")))throw new Exception(T("Select the folder containing ","Chọn thư mục chứa ","请选择游戏目录 ")+game+".exe");
   string data=Path.Combine(dir,game+"_Data"),aa=Path.Combine(data,"StreamingAssets","aa");
   string back=Path.Combine(dir,"RE2-Backup-VietHoa"),record=Path.Combine(back,"initial.txt");
@@ -85,7 +85,7 @@ class Installer {
    for(int i=0;i<count;i++)if(!rows[i].Skip(1).Contains(now[i]))throw new Exception(T("Unsupported or modified file. Disable mods first.\n","Bản game khác hoặc đã có mod khác. Tệp không khớp:\n","文件不匹配，请先关闭模组。\n")+paths[i]);
    if(!File.Exists(record)){
     if(mode==0)throw new Exception(T("No backup found.","Chưa có bản sao lưu của bộ cài này.","没有找到备份。"));
-    if(!Enumerable.Range(1,4).Any(j=>rows.Select(x=>x[j]).SequenceEqual(now)))throw new Exception(T("Mixed game versions.","Các tệp thuộc nhiều phiên bản khác nhau.","游戏文件版本不一致。"));
+    if(!Enumerable.Range(1,7).Any(j=>rows.Select(x=>x[j]).SequenceEqual(now)))throw new Exception(T("Mixed game versions.","Các tệp thuộc nhiều phiên bản khác nhau.","游戏文件版本不一致。"));
     Directory.CreateDirectory(back);
     for(int i=0;i<count;i++){
      string b=Path.Combine(back,now[i]);
@@ -98,8 +98,10 @@ class Installer {
     string tmp=record+Guid.NewGuid().ToString("N");File.WriteAllLines(tmp,now);File.Move(tmp,record);
    }
    string[] initial=File.ReadAllLines(record);
-   if(!Enumerable.Range(1,4).Any(j=>rows.Select(x=>x[j]).SequenceEqual(initial)))throw new Exception(T("Invalid backup.","Bản sao lưu không hợp lệ.","备份无效。"));
+   if(!Enumerable.Range(1,7).Any(j=>rows.Select(x=>x[j]).SequenceEqual(initial)))throw new Exception(T("Invalid backup.","Bản sao lưu không hợp lệ.","备份无效。"));
    foreach(string h in initial)Verify(Path.Combine(back,h),h);
+   // Preserve the legacy fixed reward only on installs that already have it.
+   if(mode==4 && new[]{6,7}.Any(j=>rows.Select(x=>x[j]).SequenceEqual(now)))mode=7;
    var target=mode==0?initial:rows.Select(x=>x[mode]).ToArray();
    var change=Enumerable.Range(0,count).Where(i=>now[i]!=target[i]).ToList();
    if(change.Count==0)return T("Already applied.","Game đã ở trạng thái bạn chọn.","已是所选状态。");

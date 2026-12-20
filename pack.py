@@ -68,6 +68,17 @@ def basis(src, dst):
     return plan, raw
 
 
+from money import BASES, FILES, LEGACY, build, hashes
+
+# Optional previous V3 files enable in-place upgrades.
+prev, old_money, new_money = map(P, ("work/prev3", "work/moneyV3", "work/updated5"))
+if prev.is_dir():
+    assert hashes([prev / n for n in FILES]) == BASES[2]
+    for source, dest in [(prev, old_money), (P("work/v3"), new_money)]:
+        dest.mkdir(exist_ok=True)
+        build(source, dest)
+        assert LEGACY[hashes([dest / n for n in FILES])] == 3
+
 orig = P("work/original")
 refs = json.loads(P("versions.json").read_text())
 with (
@@ -82,6 +93,9 @@ with (
         base = P("work/v3") / name
 
         keys.append(sha(base.read_bytes()))
+        upgrade = name in FILES and prev.is_dir()
+        keys.extend([sha((d / name).read_bytes()) for d in (prev, old_money, new_money)]
+                    if upgrade else [keys[3]] * 3)
         rows.append("|".join([name] + keys))
         if name.endswith(".assets") or name[:5] in ("7kghw", "jdun0", "as1wj"):
             b = base.read_bytes()
@@ -107,6 +121,10 @@ with (
             z.writestr(keys[0] + keys[3], buf)
             continue
         sources = [f]
+        if upgrade:
+            sources.append(prev / name)
+            patch = delta(old_money / name, new_money / name, P(tmp) / "legacy.delta")
+            z.writestr(keys[5] + keys[6], struct.pack("<II", 0, 0) + patch)
         if (P("work/v2") / name).exists():
             sources.append(P("work/v2") / name)
         for src in sources:

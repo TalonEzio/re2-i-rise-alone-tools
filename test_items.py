@@ -42,7 +42,7 @@ def check_case(folder):
             )
 
         change(keep=True)
-        verify(5000000 if folder.name.startswith("money") else 0, True)
+        verify(5000000 if folder.name.startswith("money") or folder.name == "updated5" else 0, True)
         change(keep=False)
         assert hashes(paths) == original
         change(50000000)
@@ -54,7 +54,7 @@ def check_case(folder):
         assert (
             hashes(paths)
             == BASES[
-                {"original": 0, "v2": 1, "v3": 2, "moneyV2": 1, "moneyV3": 2}[
+                {"original": 0, "v2": 1, "v3": 3, "prev3": 2, "updated5": 3, "moneyV2": 1, "moneyV3": 2}[
                     folder.name
                 ]
             ]
@@ -64,7 +64,7 @@ def check_case(folder):
 
 
 if __name__ == "__main__":
-    for name in ["original", "v3", "v2", "moneyV2", "moneyV3"]:
+    for name in ["original", "v3", "v2", "moneyV2", "moneyV3", "prev3", "updated5"]:
         folder = Path("work") / name
         if name in ("original", "v3") or folder.exists():
             check_case(folder)

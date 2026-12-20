@@ -166,6 +166,10 @@ BASES = [
         "a2e7d81722ffcca64b9bddc06347473684962cb46fbe551329b64557f5e7cca9",
         "48292fcc83121232cdc1eb27ac6bb02844a493c3e080f3fa4dadbe6f29e6c025",
     ),
+    (
+        "ecddfa50ef2ee04fd7632c643acb64f7786af2d381a834122e961e601c6f26fc",
+        "ef44b4de2ba1aa7bf94cd7fcf694aae61d6c46a036415370497d1623abe7a150",
+    ),
 ]
 import hashlib, os, tempfile, shutil
 
@@ -178,6 +182,10 @@ LEGACY = {
     (
         "437f69644fbefb42dd533fc6f3159691e44c3d389fbf99aaf0a7dab82460c686",
         "4b29286ecf63e5bc09205242c16e7f9b3d111cb806338abfe5e0ada2c8718b8a",
+    ): 3,
+    (
+        "6c71cfd72a24cf299cdf18cc851e3bbc726dd8b454a48be088aec7e1c1737cd4",
+        "c7c1d43f982a8ff22c8263d07de7241a76e813e2265384c3e5fcfcd0126b8822",
     ): 3,
 }
 

@@ -1,4 +1,5 @@
-﻿$ErrorActionPreference='Stop'
+﻿param([ValidateSet("original","prev3","moneyV3")][string]$Source="original")
+$ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $dest=(New-Item -ItemType Directory -Path ("work\t"+[guid]::NewGuid().ToString("N").Substring(0,5))).FullName
 $g='Thử nghiệm RE2'
@@ -13,12 +14,15 @@ $files=@{}
 foreach($f in Get-ChildItem work/original){
  $parent=if($f.Extension -eq '.assets'){$dir}elseif($f.Extension -eq '.bundle'){$bund.FullName}else{$aa}
  $files[$f.Name]=Join-Path $parent $f.Name
- Copy-Item ('work/original/'+$f.Name) $files[$f.Name]
+ $inputFile="work/$Source/$($f.Name)"
+ if(!(Test-Path $inputFile)){ $inputFile="work/v3/$($f.Name)" }
+ Copy-Item $inputFile $files[$f.Name]
 }
 foreach($mode in 4,4,0){
  $t.Invoke($null,@($dest,$mode))
  foreach($k in $files.Keys){
-  $src=if(!$mode){"work/original/$k"}else{"work/v3/$k"}
+  $src=if(!$mode){"work/$Source/$k"}elseif($Source -eq "moneyV3"){"work/updated5/$k"}else{"work/v3/$k"}
+  if(!(Test-Path $src)){ $src="work/v3/$k" }
   if((Get-FileHash $src).Hash -ne (Get-FileHash $files[$k]).Hash){throw "bad $k"}
  }
 }

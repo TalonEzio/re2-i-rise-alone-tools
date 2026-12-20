@@ -1,0 +1,12 @@
+/work/
+/dist/
+.venv/
+__pycache__/
+*.CT
+*.dat
+*.bundle
+*.assets
+*.exe
+*.spec
+*.zip
+*.log

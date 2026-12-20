@@ -2,34 +2,19 @@
 
 [English](README.md) · **Tiếng Việt** · [简体中文](README.zh-CN.md)
 
-Hai ứng dụng độc lập dành cho **重生2我独自逆袭** trên Windows 64-bit. Giao diện ứng dụng dùng tiếng Việt.
+[v1.0.0 · Tải bản Windows 64-bit](https://github.com/TalonEzio/re2-i-rise-alone-tools/releases/download/v1.0.0/RE2-Tools-v1.0.0-win-x64.zip)
 
-| Ứng dụng | Thời điểm chạy | Chức năng |
-| --- | --- | --- |
-| RE2-VietHoa.exe | Sau khi thoát game | Cài Việt hóa V3 với phông Roboto Condensed V2, bật hoặc tắt mod tiền, khôi phục |
-| RE2-Trainer.exe | Sau khi tải bản lưu | Chỉnh và khóa chỉ số, xuất bảng Cheat Engine |
+Giải nén ZIP. Hai ứng dụng đều có bộ chọn English, Tiếng Việt và 简体中文 ở góc trên phải. V1 là phiên bản công cụ. Bản dịch game vẫn là V3.
+
+**RE2-VietHoa.exe** chỉ cài và gỡ Việt hóa. **RE2-Trainer.exe** chỉnh chỉ số, xuất .CT và quản lý mod tiền.
 
 ZIP mã nguồn trên GitHub không kèm game, bản lưu hay EXE. Cần dùng đúng phiên bản game. [versions.json](versions.json) lưu mã SHA-256 của 7 tệp theo thứ tự bản gốc, V2 và V2 bật mod tiền. Trainer cũng phụ thuộc phiên bản game. Nên chơi ngoại tuyến và tạo một ô lưu riêng trước khi chỉnh.
 
-## Tạo EXE từ mã nguồn
+## Cách dùng
 
-Dùng PowerShell trong thư mục dự án. Cần Python 64-bit có Tk và pip (đã thử với 3.15) cùng trình biên dịch C# x64 của .NET Framework 4.x. Để tạo bộ cài, thay đường dẫn ví dụ bằng thư mục game gốc chưa cài mod, nơi có **重生2我独自逆袭.exe**.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-.\build.ps1 -GameDir "D:\Games\RE2"
-```
-
-Nếu chỉ cần trainer, thay lệnh cuối bằng `.\build.ps1 -TrainerOnly`. Có thể chạy thẳng `python RE2-Trainer.pyw` khi có Tk. Hai EXE trong `dist` chạy độc lập, không cần cài Python hay Cheat Engine trên máy đích. Sau khi tạo cả hai EXE, chạy `.\test.ps1` để thử cài, bật, tắt và khôi phục trên bản sao. Giữ riêng thư mục `work` và `dist` vì có dữ liệu lấy từ game.
-
-## Việt hóa và mod Que cay
-
-1. Lưu và thoát game. Chạy **RE2-VietHoa.exe**, bấm **Chọn thư mục** rồi chọn tệp chạy game.
-2. Chọn **V3 · Tắt mod tiền** nếu chỉ cần Việt hóa hoặc **V3 · Bật mod tiền** nếu muốn thêm mod. Cả hai đều cài V3. Chọn tiếng Việt trong game nếu cần. Bản vá cũng dùng cột tiếng Anh cho giao diện. Chữ trong ảnh hoặc video có thể vẫn là tiếng Trung.
-3. Khi đã bật mod, tắt khóa tiền ở mọi công cụ. Mua **Que cay** giá 2 tại cửa hàng tiện lợi rồi dùng trong túi đồ. Mỗi lần dùng được thiết lập cộng 5.000.000 tiền và giảm 2 áp lực. Kiểm tra số dư trước khi lưu.
-4. Muốn giữ V3 và bỏ mod, thoát game rồi chọn **V3 · Tắt mod tiền**. Nút **Khôi phục ban đầu** đưa 7 tệp về trạng thái trước lần cài đầu tiên. Giữ thư mục **RE2-Backup-VietHoa** cạnh game. Tiền và chỉ số đã lưu vẫn còn sau khi khôi phục.
+1. Lưu và thoát game. Nếu dùng mod tiền của bản cũ, tắt bằng bộ cài cũ trước. Để cài tiếng Việt, chạy **RE2-VietHoa.exe**, chọn 重生2我独自逆袭.exe rồi bấm Cài Việt hóa V3. Bản vá cũng thay cột tiếng Anh. Một số ảnh và video vẫn còn tiếng Trung. Giữ RE2-Backup-VietHoa để khôi phục.
+2. Khi game đã tắt, mở **RE2-Trainer.exe → Que cay**. Nhập số từ 1 đến 50.000.000, không gõ dấu phân cách (mặc định 5 triệu). Bấm Bật mod và chọn EXE của game. Mở game, tắt khóa tiền, mua Que cay (辣条) giá 2 ở cửa hàng tiện lợi rồi dùng trong túi đồ. Mỗi lần dùng cộng số tiền đã chọn và giảm 2 áp lực.
+3. **50 triệu mới được thử trên tệp.** Dùng ô lưu riêng, kiểm tra số dư và giữ tổng dưới 100 triệu vì trainer đọc tối đa 8 chữ số. Mod vẫn bật khi đóng trainer. Thoát game trước khi đổi số và tắt mod trước khi đổi bản dịch. Giữ RE2-ItemBackup. Khôi phục không trừ tiền đã lưu.
 
 ## Trainer
 
@@ -45,6 +30,19 @@ Vào bản đồ và mở **RE2-Trainer.exe** trong thư mục có quyền ghi. 
 | Xuất .CT | Tạo RE2-Fixed.CT cạnh trainer. Tệp cũng có thể tự cập nhật |
 
 Chỉ số chưa phát sinh sẽ chưa hiện. Có thể nhập tối đa 5 chữ số hoặc bằng độ dài hiện tại nếu dài hơn, tối đa 8 chữ số. Tránh khóa cùng chỉ số ở hai công cụ. Đóng trainer sẽ ngừng khóa. Game có thể lưu lại số đã chỉnh.
+
+## Tạo EXE từ mã nguồn
+
+Dùng PowerShell trong thư mục dự án. Cần Python 64-bit có Tk và pip (đã thử với 3.15) cùng trình biên dịch C# x64 của .NET Framework 4.x. Để tạo bộ cài, thay đường dẫn ví dụ bằng thư mục game gốc chưa cài mod, nơi có **重生2我独自逆袭.exe**.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+.\build.ps1 -GameDir "D:\Games\RE2"
+```
+
+Nếu chỉ cần trainer, thay lệnh cuối bằng `.\build.ps1 -TrainerOnly`. Có thể chạy thẳng `python RE2-Trainer.pyw` khi có Tk. Hai EXE trong `dist` chạy độc lập, không cần cài Python hay Cheat Engine trên máy đích. Sau khi tạo cả hai EXE, chạy `.\test.ps1` để thử cài, bật, tắt và khôi phục trên bản sao. Giữ riêng thư mục `work` và `dist` vì có dữ liệu lấy từ game.
 
 ## Cấu trúc mã nguồn
 

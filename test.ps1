@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
-$dest=(New-Item -ItemType Directory -Path ("work\Kiểm thử "+[guid]::NewGuid())).FullName
+$dest=(New-Item -ItemType Directory -Path ("work\t"+[guid]::NewGuid().ToString("N").Substring(0,5))).FullName
 $g='Thử nghiệm RE2'
 $dir=Join-Path $dest ($g+'_Data')
 $aa=Join-Path $dir 'StreamingAssets\aa'
@@ -15,10 +15,10 @@ foreach($f in Get-ChildItem work/original){
  $files[$f.Name]=Join-Path $parent $f.Name
  Copy-Item ('work/original/'+$f.Name) $files[$f.Name]
 }
-foreach($mode in 4,5,4,0){
+foreach($mode in 4,4,0){
  $t.Invoke($null,@($dest,$mode))
  foreach($k in $files.Keys){
-  $src=if(!$mode){"work/original/$k"}elseif($mode -eq 5 -and (Test-Path "work/moneyV3/$k")){"work/moneyV3/$k"}elseif(Test-Path "work/v3/$k"){"work/v3/$k"}else{"work/v3/$k"}
+  $src=if(!$mode){"work/original/$k"}else{"work/v3/$k"}
   if((Get-FileHash $src).Hash -ne (Get-FileHash $files[$k]).Hash){throw "bad $k"}
  }
 }

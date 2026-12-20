@@ -6,7 +6,7 @@ try {
 function Confirm-BuildStep { if ($LASTEXITCODE -ne 0) { throw "Build failed ($LASTEXITCODE)" } }
 if (!$TrainerOnly) {
  if (!$GameDir) { throw "Pass -GameDir or -TrainerOnly" }
- foreach ($file in "prepare","language","fontpatch","shared","money","pack") {
+ foreach ($file in "prepare","language","fontpatch","shared","pack") {
   python -X utf8 "$file.py" "$GameDir"
   Confirm-BuildStep
  }

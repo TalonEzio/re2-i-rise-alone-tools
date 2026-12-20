@@ -2,34 +2,19 @@
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · **简体中文**
 
-本项目包含两个独立的 Windows 64 位程序。软件界面为越南语，以下说明保留了按钮原文，方便对照。
+[v1.0.0 · 下载 Windows 64 位版本](https://github.com/TalonEzio/re2-i-rise-alone-tools/releases/download/v1.0.0/RE2-Tools-v1.0.0-win-x64.zip)
 
-| 程序 | 运行时机 | 功能 |
-| --- | --- | --- |
-| RE2-VietHoa.exe | 退出游戏后 | 安装 V3 越南语补丁，沿用 V2 的 Roboto Condensed 字体，可开关金钱模组或还原文件 |
-| RE2-Trainer.exe | 读取存档后 | 修改或锁定已有属性，导出 Cheat Engine 表格 |
+请解压 ZIP。两个程序右上角均可选择英文、越南语或简体中文。工具版本为 V1，游戏越南语补丁仍为 V3。下表保留越南语按钮原文以便对照。
+
+**RE2-VietHoa.exe** 仅安装或还原越南语补丁。**RE2-Trainer.exe** 用于属性修改、导出 .CT 和金钱模组。
 
 GitHub 源码包不含游戏、存档或编译好的 EXE。请自备匹配的游戏版本。[versions.json](versions.json) 列出了七个文件的 SHA-256 值，顺序为原版、V2、开启金钱模组的 V2。修改器的内存偏移也取决于游戏版本。建议仅在离线单机模式下使用，修改前另存一个存档。
 
-## 从源码构建
+## 快速上手
 
-在项目目录打开 PowerShell。需要 64 位 Python（含 Tk 和 pip，已用 3.15 测试）以及 .NET Framework 4.x 的 x64 C# 编译器。构建安装器时，请将示例路径替换为未安装任何补丁的游戏目录，其中应包含 **重生2我独自逆袭.exe**。
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-.\build.ps1 -GameDir "D:\Games\RE2"
-```
-
-如果只需要修改器，将最后一行换成 `.\build.ps1 -TrainerOnly`。已安装 Tk 时也可以直接运行 `python RE2-Trainer.pyw`。生成的程序位于 `dist`，运行时无需安装 Python 或 Cheat Engine。完整构建后可运行 `.\test.ps1`，在临时副本上测试安装、开关模组和还原。请勿公开包含游戏数据的 `work` 和 `dist` 目录。
-
-## 安装与还原
-
-1. 保存并退出游戏。打开 **RE2-VietHoa.exe**，点击 **Chọn thư mục**，选择游戏的 EXE 文件。
-2. **V3 · Tắt mod tiền** 仅安装越南语补丁。**V3 · Bật mod tiền** 同时开启金钱模组。两者都会安装 V3。如有需要，请在游戏中切换至越南语。补丁也会替换英文界面文字。图片或视频中的中文可能会保留。
-3. 开启模组后，先关闭所有工具的金钱锁定。在便利店花 2 元购买 **Que cay（辣条）**，然后在背包中使用。每次使用设定为增加 5,000,000 金钱并降低 2 点压力。请在保存前核对余额。
-4. 如果只想关闭模组，退出游戏后选择 **V3 · Tắt mod tiền**。点击 **Khôi phục ban đầu** 可还原首次安装前的七个文件。请保留游戏目录下的 **RE2-Backup-VietHoa** 文件夹。还原文件不会撤销存档中的金钱和属性变化。
+1. 保存并退出游戏。若使用旧版金钱模组，请先用旧版安装器关闭。需要越南语补丁时，运行 **RE2-VietHoa.exe**，选择 重生2我独自逆袭.exe 并安装 V3。补丁也会替换英文界面，部分图片和视频仍显示中文。请保留 RE2-Backup-VietHoa 以便还原。
+2. 退出游戏后，打开 **RE2-Trainer.exe → 辣条**。输入 1 到 50,000,000 的整数，不加分隔符（默认五百万）。点击开启模组并选择游戏 EXE。启动游戏并解除金钱锁定，在便利店花 2 元购买辣条（Que cay），在背包中使用。每次增加设定金额并降低 2 点压力。
+3. **五千万只经过文件测试。** 请另存存档并核对余额。修改器最多读取八位数，总额请保持在一亿以下。关闭修改器后此模组仍生效。调整金额前请退出游戏，更换补丁前请关闭模组。请保留 RE2-ItemBackup。恢复文件不会扣除已保存的金钱。
 
 ## 修改器
 
@@ -45,6 +30,19 @@ python -m pip install -r requirements.txt
 | Xuất .CT | 在程序旁生成 RE2-Fixed.CT，程序也可能自动更新该文件 |
 
 只有存档中已有的属性才会显示。通常最多可输入五位数，当前数值更长时可输入相同位数，上限为八位。避免用两个工具同时锁定同一属性。关闭修改器会解除锁定，已修改的数值可能随游戏存档保留。
+
+## 从源码构建
+
+在项目目录打开 PowerShell。需要 64 位 Python（含 Tk 和 pip，已用 3.15 测试）以及 .NET Framework 4.x 的 x64 C# 编译器。构建安装器时，请将示例路径替换为未安装任何补丁的游戏目录，其中应包含 **重生2我独自逆袭.exe**。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+.\build.ps1 -GameDir "D:\Games\RE2"
+```
+
+如果只需要修改器，将最后一行换成 `.\build.ps1 -TrainerOnly`。已安装 Tk 时也可以直接运行 `python RE2-Trainer.pyw`。生成的程序位于 `dist`，运行时无需安装 Python 或 Cheat Engine。完整构建后可运行 `.\test.ps1`，在临时副本上测试安装、开关模组和还原。请勿公开包含游戏数据的 `work` 和 `dist` 目录。
 
 ## 源码结构
 

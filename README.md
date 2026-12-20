@@ -2,34 +2,19 @@
 
 **English** · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md)
 
-Two independent Windows x64 apps for **重生2我独自逆袭**. The app controls are in Vietnamese. These guides cover all three languages.
+[v1.0.0 · Download Windows x64](https://github.com/TalonEzio/re2-i-rise-alone-tools/releases/download/v1.0.0/RE2-Tools-v1.0.0-win-x64.zip)
 
-| App | When to run | Purpose |
-| --- | --- | --- |
-| RE2-VietHoa.exe | Game closed | Install Vietnamese V3 with the V2 Roboto Condensed fonts, toggle the money mod or restore files |
-| RE2-Trainer.exe | Game running, save loaded | Edit or lock available stats and export a Cheat Engine table |
+Extract the ZIP. Each app has an English, Vietnamese and Simplified Chinese selector. V1 is the tools version. The game translation remains Vietnamese V3. The table below uses Vietnamese button labels.
+
+**RE2-VietHoa.exe** · Vietnamese patch and restore only. **RE2-Trainer.exe** · Live stats, .CT export and optional money mod.
 
 This is a source repository. GitHub's source ZIP contains no game, saves or compiled installers. Use your own matching Windows build. [versions.json](versions.json) lists SHA-256 values for seven files in original, V2 and V2 with money mod order. The trainer uses version-specific offsets. Keep a separate save slot and use it offline.
 
-## Build locally
+## Quick start
 
-Use PowerShell in the project folder, 64-bit CPython with Tk and pip (tested with 3.15), and Windows with the .NET Framework 4.x x64 C# compiler. Use a clean game copy to build the installer. Replace the sample path with the folder containing **重生2我独自逆袭.exe**.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-.\build.ps1 -GameDir "D:\Games\RE2"
-```
-
-For just the trainer, replace the final command with `.\build.ps1 -TrainerOnly`. You can also run `python RE2-Trainer.pyw` directly with Tk. The build writes to `dist` and stages game data in `work`. Keep those folders private. The two built apps run without Python or Cheat Engine installed. After a full build, `.\test.ps1` checks install, toggle and restore against a disposable copy under `work`.
-
-## Install and restore
-
-1. Save and exit the game. Open **RE2-VietHoa.exe**, click **Chọn thư mục** and select the game executable.
-2. Choose **V3 · Tắt mod tiền** for Vietnamese only or **V3 · Bật mod tiền** to include the money mod. Both options install V3. If needed, choose Vietnamese in the game. The patch also uses the English UI column. Text baked into images or videos may remain Chinese.
-3. With the mod enabled, turn off any money lock. Buy **Que cay** (辣条) for 2 at the convenience store and use it from inventory. The item is configured to add 5,000,000 money and reduce pressure by 2. Check the balance before saving.
-4. To disable the mod, exit and choose **V3 · Tắt mod tiền**. **Khôi phục ban đầu** restores the files from before the first install. Keep **RE2-Backup-VietHoa** beside the game. Restoring files leaves saved money and stats unchanged.
+1. Save and exit the game. Disable the old money mod with the previous installer if applicable. For Vietnamese V3 only, open **RE2-VietHoa.exe**, click Browse, select 重生2我独自逆袭.exe and install. The patch replaces the English UI column too. Some images and videos remain Chinese. Keep RE2-Backup-VietHoa to restore the initial files.
+2. For money, open **RE2-Trainer.exe → Spicy strip** with the game closed. Enter 1 to 50,000,000 without separators (default 5,000,000), enable and select the game EXE. Launch the game, turn off money locks and use a spicy strip (辣条, Que cay) from the convenience store, price 2. Each use adds the chosen amount and reduces pressure by 2.
+3. **50 million is file-tested only.** Use a separate save, check the balance and keep it under 100 million. The trainer reads eight digits. This mod persists after closing. Exit the game to change or disable it before changing language files. Keep RE2-ItemBackup. Restoring files does not revert saved money.
 
 ## Trainer
 
@@ -45,6 +30,19 @@ Load a save and open the map. Start **RE2-Trainer.exe** from a writable folder. 
 | Xuất .CT | Export RE2-Fixed.CT beside the app. It may also refresh automatically |
 
 Only existing stats appear. New values are limited to five digits or the current length if longer, up to eight digits. Avoid locking the same field in two tools. Closing the trainer stops locks. The game can save edited values.
+
+## Build locally
+
+Use PowerShell in the project folder, 64-bit CPython with Tk and pip (tested with 3.15), and Windows with the .NET Framework 4.x x64 C# compiler. Use a clean game copy to build the installer. Replace the sample path with the folder containing **重生2我独自逆袭.exe**.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+.\build.ps1 -GameDir "D:\Games\RE2"
+```
+
+For just the trainer, replace the final command with `.\build.ps1 -TrainerOnly`. You can also run `python RE2-Trainer.pyw` directly with Tk. The build writes to `dist` and stages game data in `work`. Keep those folders private. The two built apps run without Python or Cheat Engine installed. After a full build, `.\test.ps1` checks install, toggle and restore against a disposable copy under `work`.
 
 ## Source map
 
